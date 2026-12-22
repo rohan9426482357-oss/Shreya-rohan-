@@ -1,0 +1,495 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Shreya Dii ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: Georgia, serif;
+  color: white;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at top, #382064, transparent 60%),
+    linear-gradient(145deg, #080b24, #170e32, #09091c);
+}
+
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(2px 2px at 20% 30%, white, transparent),
+    radial-gradient(2px 2px at 70% 60%, #c5a5ff, transparent),
+    radial-gradient(2px 2px at 40% 80%, white, transparent),
+    radial-gradient(2px 2px at 85% 15%, white, transparent);
+  background-size: 180px 180px;
+  animation: starsMove 15s linear infinite;
+}
+
+@keyframes starsMove {
+  to { background-position: 180px 180px; }
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  padding: 55px 18px;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+}
+
+.tag {
+  color: #d9baff;
+  letter-spacing: 4px;
+  font: 11px Arial, sans-serif;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: clamp(35px, 9vw, 58px);
+  margin: 18px 0 10px;
+  background: linear-gradient(90deg, #fff, #d9b2ff, #fff);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.subtitle {
+  color: #c9bfdc;
+  font: 14px Arial, sans-serif;
+  line-height: 1.7;
+}
+
+.scene {
+  height: 245px;
+  width: 240px;
+  display: grid;
+  place-items: center;
+  perspective: 900px;
+  margin: 35px 0 15px;
+}
+
+.gift {
+  position: relative;
+  width: 120px;
+  height: 110px;
+  transform-style: preserve-3d;
+  animation: float 3s ease-in-out infinite;
+  cursor: pointer;
+}
+
+@keyframes float {
+  50% { transform: translateY(-16px) rotateY(8deg); }
+}
+
+.box {
+  position: absolute;
+  width: 120px;
+  height: 90px;
+  top: 20px;
+  background: linear-gradient(135deg, #9a43e8, #5420a5);
+  border: 1px solid #d8aaff;
+  box-shadow: 0 15px 35px #8b39ff55;
+  border-radius: 5px;
+}
+
+.ribbon {
+  position: absolute;
+  width: 24px;
+  height: 90px;
+  left: 48px;
+  top: 20px;
+  background: linear-gradient(90deg, #ffe6ad, #f5b95c);
+  z-index: 2;
+}
+
+.lid {
+  position: absolute;
+  width: 134px;
+  height: 27px;
+  top: 8px;
+  left: -7px;
+  background: linear-gradient(135deg, #d17bff, #7e35bd);
+  border: 1px solid #f2caff;
+  border-radius: 5px;
+  transform-origin: left bottom;
+  transition: transform 1s ease;
+  z-index: 4;
+}
+
+.bow {
+  position: absolute;
+  top: -20px;
+  left: 42px;
+  font-size: 43px;
+  z-index: 5;
+  transition: 1s;
+}
+
+.gift.open .lid {
+  transform: rotateX(-125deg) translateY(-30px);
+}
+
+.gift.open .bow {
+  transform: translateY(-85px) scale(1.4);
+  opacity: 0;
+}
+
+.gift.open {
+  animation: none;
+}
+
+button {
+  border: 1px solid #d6adff;
+  background: linear-gradient(135deg, #a044df, #5725a0);
+  color: white;
+  border-radius: 30px;
+  padding: 14px 26px;
+  font-size: 14px;
+  cursor: pointer;
+  margin: 10px 5px;
+  box-shadow: 0 5px 25px #9c42ff55;
+  transition: .3s;
+}
+
+button:active {
+  transform: scale(.94);
+}
+
+button:hover {
+  box-shadow: 0 5px 30px #d18cff99;
+}
+
+.message {
+  display: none;
+  width: min(100%, 440px);
+  padding: 27px 23px;
+  margin: 30px auto;
+  border: 1px solid #b78be8;
+  background: linear-gradient(145deg, #ffffff12, #8d4baf20);
+  border-radius: 20px;
+  backdrop-filter: blur(12px);
+  animation: reveal 1s ease;
+  line-height: 1.9;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(30px) rotateX(-10deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotateX(0);
+  }
+}
+
+.message h2 {
+  color: #e1bdff;
+  margin-bottom: 15px;
+}
+
+#typedMessage {
+  color: #eee5fa;
+  font-size: 15px;
+  line-height: 2;
+  min-height: 150px;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+#typedMessage::after {
+  content: "|";
+  color: #e1bdff;
+  animation: blink .7s infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.final {
+  display: none;
+  margin: 20px auto;
+  color: #ffd6ff;
+  font-size: 23px;
+  animation: reveal 1s ease;
+}
+
+.footer {
+  color: #b9a7d0;
+  font: 12px Arial, sans-serif;
+  margin-top: 30px;
+  line-height: 2;
+}
+
+.particle {
+  position: fixed;
+  bottom: -30px;
+  z-index: 2;
+  pointer-events: none;
+  animation: rise 6s linear forwards;
+}
+
+@keyframes rise {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<main class="container">
+
+  <div class="tag">
+    A SPECIAL SURPRISE FOR YOU
+  </div>
+
+  <h1>Hey Shreya Dii ❤️</h1>
+
+  <p class="subtitle">
+    Someone has prepared something special for you...
+    <br>
+    Are you ready?
+  </p>
+
+  <!-- GIFT BOX -->
+
+  <div class="scene">
+    <div class="gift" id="gift" onclick="openGift()">
+      <div class="box"></div>
+      <div class="ribbon"></div>
+      <div class="lid"></div>
+      <div class="bow">🎀</div>
+    </div>
+  </div>
+
+  <p class="subtitle" id="hint">
+    Tap the magical gift box to open it ✨
+  </p>
+
+  <button onclick="openGift()">
+    🎁 Open Your Gift
+  </button>
+
+  <!-- SECRET MESSAGE -->
+
+  <section class="message" id="message">
+
+    <h2>Hey Shreya Dii! 😂💜</h2>
+
+    <p id="typedMessage"></p>
+
+    <button onclick="showFinal()">
+      Okay, One Last Surprise! 🎁
+    </button>
+
+  </section>
+
+  <!-- FINAL SURPRISE -->
+
+  <div class="final" id="final">
+
+    ❤️ Forever Your Annoying Brother ❤️
+
+    <br><br>
+
+    <span style="font-size:17px">
+      Your loving brother,
+      <br>
+      Rohan
+    </span>
+
+  </div>
+
+  <div class="footer">
+    MADE WITH LOVE & A LITTLE BIT OF MISCHIEF
+    <br>
+    Exclusively for Shreya Dii ✨
+  </div>
+
+</main>
+
+<script>
+
+let opened = false;
+let typingTimer = null;
+
+// SECRET MESSAGE
+
+const secretMessage = `
+First of all... 😂
+
+Congratulations Dii! 🎉
+
+You have officially unlocked a special message
+from your favourite annoying brother!
+
+I know I disturb you sometimes...
+Okay, not sometimes... almost EVERY TIME! 🤣
+
+Annoy you for no reason,
+and sometimes argue over silly things...
+
+But remember one thing:
+
+You are my favourite Dii! 💜
+
+Don't become too proud after reading this.
+I am still the same annoying brother! 😂
+
+Keep smiling, keep laughing,
+and keep being the amazing Shreya Dii.
+
+And yes...
+You cannot return me!
+No exchange, no refund! 🤣❤️
+
+Forever your annoying brother,
+ROHAN ❤️
+`;
+
+// OPEN GIFT
+
+function openGift() {
+
+  if (opened) return;
+
+  opened = true;
+
+  document.getElementById("gift")
+    .classList.add("open");
+
+  document.getElementById("hint").innerText =
+    "Your surprise is waiting below... ❤️";
+
+  setTimeout(() => {
+
+    const message =
+      document.getElementById("message");
+
+    message.style.display = "block";
+
+    message.scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+
+    celebrate();
+    startTyping();
+
+  }, 900);
+
+}
+
+// TYPEWRITER EFFECT
+
+function startTyping() {
+
+  const target =
+    document.getElementById("typedMessage");
+
+  target.innerText = "";
+
+  if (typingTimer) {
+    clearInterval(typingTimer);
+  }
+
+  let index = 0;
+
+  typingTimer = setInterval(() => {
+
+    if (index < secretMessage.length) {
+
+      target.textContent +=
+        secretMessage.charAt(index);
+
+      index++;
+
+    } else {
+
+      clearInterval(typingTimer);
+      typingTimer = null;
+
+    }
+
+  }, 38);
+
+}
+
+// FINAL SURPRISE
+
+function showFinal() {
+
+  document.getElementById("final")
+    .style.display = "block";
+
+  document.getElementById("final")
+    .scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+
+  celebrate();
+
+}
+
+// FLOATING CELEBRATION
+
+function celebrate() {
+
+  const emojis = [
+    "✨", "💜", "⭐", "💖", "🌸"
+  ];
+
+  for (let i = 0; i < 35; i++) {
+
+    const p = document.createElement("div");
+
+    p.className = "particle";
+
+    p.innerText =
+      emojis[Math.floor(
+        Math.random() * emojis.length
+      )];
+
+    p.style.left =
+      Math.random() * 100 + "vw";
+
+    p.style.fontSize =
+      (15 + Math.random() * 20) + "px";
+
+    p.style.animationDuration =
+      (3 + Math.random() * 4) + "s";
+
+    document.body.appendChild(p);
+
+    setTimeout(() => p.remove(), 7000);
+
+  }
+
+}
+
+</script>
+
+</body>
+</html>
